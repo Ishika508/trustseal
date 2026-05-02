@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- CSS Custom Properties ---- */
+:root {
+  --bg: #f8fdf9;
+  --bg-card: #ffffff;
+  --bg-muted: #f0faf4;
+  --border: #d4edd8;
+  --text: #0f2214;
+  --text-muted: #5a7a61;
+  --text-faint: #9bb8a0;
+  --brand: #22a05e;
+  --brand-dark: #158049;
+  --accent: #f97316;
+}
+
+.dark {
+  --bg: #0a1510;
+  --bg-card: #111c14;
+  --bg-muted: #162019;
+  --border: #1e3425;
+  --text: #e8f5eb;
+  --text-muted: #7aaa82;
+  --text-faint: #3d6845;
+  --brand: #2ec974;
+  --brand-dark: #22a05e;
+  --accent: #fb923c;
+}
+
+/* ---- Base Resets ---- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+/* ---- Utility Classes ---- */
+@layer components {
+  .page-container {
+    @apply max-w-md mx-auto min-h-dvh flex flex-col relative;
+  }
+
+  .card {
+    @apply rounded-2xl border p-4;
+    background: var(--bg-card);
+    border-color: var(--border);
+    box-shadow: 0 2px 12px -2px rgba(0,0,0,0.08);
+  }
+
+  .dark .card {
+    box-shadow: 0 2px 12px -2px rgba(0,0,0,0.4);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-display font-semibold text-white transition-all active:scale-95;
+    background: var(--brand);
+  }
+  .btn-primary:hover {
+    background: var(--brand-dark);
+    box-shadow: 0 0 20px -4px rgba(34,160,94,0.5);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-display font-medium transition-all active:scale-95;
+    background: var(--bg-muted);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-display font-medium transition-all active:scale-95;
+    color: var(--text-muted);
+  }
+  .btn-ghost:hover {
+    background: var(--bg-muted);
+    color: var(--text);
+  }
+
+  .input-field {
+    @apply w-full rounded-xl px-4 py-3 text-sm outline-none transition-all;
+    background: var(--bg-muted);
+    border: 1.5px solid var(--border);
+    color: var(--text);
+  }
+  .input-field:focus {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px rgba(34,160,94,0.15);
+  }
+
+  .score-ring {
+    @apply relative inline-flex items-center justify-center;
+  }
+
+  .animate-delay-100 { animation-delay: 0.1s; }
+  .animate-delay-200 { animation-delay: 0.2s; }
+  .animate-delay-300 { animation-delay: 0.3s; }
+  .animate-delay-400 { animation-delay: 0.4s; }
+  .animate-delay-500 { animation-delay: 0.5s; }
+}
+
+/* ---- Scan Page Camera ---- */
+.camera-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #000;
+}
+
+.scan-overlay-corner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-color: #22a05e;
+  border-style: solid;
+}
+.scan-overlay-corner.tl { top: 12px; left: 12px; border-width: 3px 0 0 3px; border-radius: 4px 0 0 0; }
+.scan-overlay-corner.tr { top: 12px; right: 12px; border-width: 3px 3px 0 0; border-radius: 0 4px 0 0; }
+.scan-overlay-corner.bl { bottom: 12px; left: 12px; border-width: 0 0 3px 3px; border-radius: 0 0 0 4px; }
+.scan-overlay-corner.br { bottom: 12px; right: 12px; border-width: 0 3px 3px 0; border-radius: 0 0 4px 0; }
+
+.scan-line {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: linear-gradient(to right, transparent, #22a05e, transparent);
+  animation: scanLine 2.5s ease-in-out infinite;
+}
+
+@keyframes scanLine {
+  0% { top: 10%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 90%; opacity: 0; }
+}
+
+/* ---- Score Arc SVG ---- */
+.score-track {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 8;
+}
+.score-fill {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s cubic-bezier(0.22,1,0.36,1);
+}
+
+/* ---- Onboarding ---- */
+.onboarding-step {
+  opacity: 0;
+  animation: fadeUp 0.4s ease-out forwards;
+}
+
+/* ---- Bottom Nav ---- */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 28rem;
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  z-index: 50;
+}
